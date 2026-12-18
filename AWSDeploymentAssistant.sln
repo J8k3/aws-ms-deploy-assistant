@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio 14
-VisualStudioVersion = 14.0.25420.1
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37012.4 d17.14
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AWSDeploymentAssistant", "AWSDeploymentAssistant\AWSDeploymentAssistant.csproj", "{3396B4F3-7C27-4F6D-B512-0B3D5CDFF9AD}"
 EndProject
@@ -28,9 +28,9 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 		License.jQuery.txt = License.jQuery.txt
 		License.log4net.txt = License.log4net.txt
 		License.Newtonsoft.Json.txt = License.Newtonsoft.Json.txt
+		MODERNIZATION.md = MODERNIZATION.md
 		Notice.txt = Notice.txt
 		Readme.md = Readme.md
-		MODERNIZATION.md = MODERNIZATION.md
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Properties", "Properties", "{2F69F15F-D898-42A9-993C-D736E18AD89D}"
@@ -148,5 +148,8 @@ Global
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{2F69F15F-D898-42A9-993C-D736E18AD89D} = {6DC82513-0AFB-4530-9752-F80BB78555ED}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {5358FCCD-68E4-40F4-8ED2-4F9D2DBD7D5D}
 	EndGlobalSection
 EndGlobal
