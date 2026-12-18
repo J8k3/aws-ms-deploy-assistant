@@ -1,0 +1,31 @@
+# Build and run the NUnit tests on every push and PR to master.
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      # Test projects only: they build the two libraries they reference. The
+      # solution also holds DemoSite, a legacy ASP.NET Web Application that
+      # needs Visual Studio's WebApplication targets (Windows only).
+      - name: Test AWSDeploymentAssistant
+        run: dotnet test AWSDeploymentAssistant.Tests/AWSDeploymentAssistant.Tests.csproj -c Release
+
+      - name: Test CodeDeployPlugin
+        run: dotnet test CodeDeployPlugin.Tests/CodeDeployPlugin.Tests.csproj -c Release
