@@ -145,7 +145,9 @@ namespace CodeDeployPlugin
             {
                 beforeInstall = @"defaultBeforeInstall.ps1";
                 string path = Path.Combine(workingDirectory.FullName, beforeInstall);
-                string commandPath = Path.Combine(destination, "*");
+                // destination is a path on the Windows deployment target, not on the
+                // machine running this generator, so join it with '\' explicitly.
+                string commandPath = destination.TrimEnd('\\', '/') + "\\*";
                 string command = "Remove-Item \"" + commandPath + "\"  -Force -Recurse";
                 FileSystemUtil.WriteFile(path, Resources.defaultBeforeInstall, command);
             }
