@@ -23,6 +23,13 @@ namespace AWSDeploymentAssistant
 
             FileInfo[] files = directory.GetFiles("*", option);
 
+            // Entry names are relative to the directory. Built with the platform
+            // separator so Windows output is unchanged ("sub\file") while other
+            // platforms no longer keep the absolute path (netstandard2.0 has no
+            // Path.GetRelativePath).
+            string root = directory.FullName.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar)
+                + Path.DirectorySeparatorChar;
+
             foreach (FileInfo file in files)
             {
                 if (whitelistedExtensions.Contains(file.Extension))
@@ -33,7 +40,9 @@ namespace AWSDeploymentAssistant
 
                     if (!skip)
                     {
-                        string archiveName = file.FullName.Replace(directory.FullName + "\\", string.Empty);
+                        string archiveName = file.FullName.StartsWith(root, StringComparison.Ordinal)
+                            ? file.FullName.Substring(root.Length)
+                            : file.FullName;
 
                         archive.CreateEntryFromFile(file.FullName, archiveName, CompressionLevel.Optimal);
                     }
