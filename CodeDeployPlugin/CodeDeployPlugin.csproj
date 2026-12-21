@@ -10,12 +10,13 @@
     <Description>This plugin prepares build output for deployment with CodeDeploy.</Description>
   </PropertyGroup>
 
-  <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
-    <OutputPath>..\AWSDeploymentAssistant\bin\Debug\$(TargetFramework)\plugins\</OutputPath>
-  </PropertyGroup>
-
-  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
-    <OutputPath>..\AWSDeploymentAssistant\bin\Release\$(TargetFramework)\plugins\</OutputPath>
+  <!-- Build straight into the CLI's plugins folder for the same configuration and
+       target framework. Without AppendTargetFrameworkToOutputPath=false the SDK appends
+       the framework a second time (plugins/net10.0/). -->
+  <PropertyGroup>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <OutputPath>..\AWSDeploymentAssistant\bin\$(Configuration)\$(TargetFramework)\plugins\</OutputPath>
+    <IntermediateOutputPath>obj\$(Configuration)\$(TargetFramework)\</IntermediateOutputPath>
   </PropertyGroup>
 
   <ItemGroup>
@@ -28,7 +29,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\AWSDeploymentAssistant\AWSDeploymentAssistant.csproj" PrivateAssets="All" />
+    <!-- Compile against the CLI, but don't copy it (or its content files) into the
+         plugins folder: the CLI loads every *.dll under plugins as a plugin. -->
+    <ProjectReference Include="..\AWSDeploymentAssistant\AWSDeploymentAssistant.csproj" PrivateAssets="All" Private="false" />
   </ItemGroup>
 
 

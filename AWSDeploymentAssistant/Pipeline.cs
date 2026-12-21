@@ -114,7 +114,7 @@ namespace AWSDeploymentAssistant
         {
             Assert.DirectoryExists(this.Request.SourcePath, "Unable to find request source directory path.");
 
-            string tempPath = Path.Combine(Settings.Default.TempFolderPath, this.Request.RequestId.ToString("N").Substring(0, 10));
+            string tempPath = Path.Combine(AppPaths.TempFolderPath, this.Request.RequestId.ToString("N").Substring(0, 10));
 
             this.TempDirectory = new DirectoryInfo(tempPath);
 

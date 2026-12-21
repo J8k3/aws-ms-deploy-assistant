@@ -102,7 +102,7 @@ namespace AWSDeploymentAssistant.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("C:\\\\temp\\\\AWS Development Tools\\\\EC2 Deployment Assistant\\\\logs")]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
         public string LogFolderPath {
             get {
                 return ((string)(this["LogFolderPath"]));
@@ -111,7 +111,7 @@ namespace AWSDeploymentAssistant.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("C:\\\\temp\\\\AWS Development Tools\\\\EC2 Deployment Assistant\\\\temp")]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
         public string TempFolderPath {
             get {
                 return ((string)(this["TempFolderPath"]));
