@@ -17,8 +17,8 @@ My fork of the AWS Labs AWS Deployment Assistant (originally Apache-2.0, 2016), 
 | `Solution Items` | License header template, `Initialize-Environment.ps1`, README images | Not built |
 
 - `Directory.Build.props` sets the version for every project. `AssemblyVersion` is the wildcard `1.0.0.*` (projects set `Deterministic` false for it) and `FileVersion` is pinned to `1.0.0.0`, since a wildcard file version is invalid (CS7035).
-- `CodeDeployPlugin` builds into `AWSDeploymentAssistant/bin/<Configuration>/<tfm>/plugins/` so the CLI finds it. The CLI loads every `*.dll` under `plugins` recursively, and the SDK appends the target framework again, so the plugin lands in `plugins/net10.0/` together with a copy of the CLI assembly.
-- The CLI's default log and temp folders (`App.config`, `Properties/Settings.settings`) are Windows paths under `C:\temp\AWS Development Tools\EC2 Deployment Assistant\`. On macOS or Linux, running it creates folders with those literal names in the working directory; delete them afterwards.
+- `CodeDeployPlugin` builds straight into `AWSDeploymentAssistant/bin/<Configuration>/<tfm>/plugins/` (`AppendTargetFrameworkToOutputPath` false, per-TFM `IntermediateOutputPath`) so the CLI finds it. The CLI loads every `*.dll` under `plugins` recursively, so the plugin's reference to the CLI is `Private="false"`: nothing but `CodeDeployPlugin.*` may land there. A stale `plugins/<tfm>/` folder from builds before 2026-12-20 holds a CLI copy; delete it from local `bin/` if you see it.
+- `LogFolderPath` and `TempFolderPath` ship empty (`App.config`, `Properties/Settings.settings`). `AppPaths` resolves empty to the per-OS defaults (logs: local application data + `AWS Deployment Assistant/logs`; temp: system temp + `AWS Deployment Assistant`) and expands environment variables in a configured path. Read the folders through `AppPaths`, never `Settings.Default` directly.
 - Source files keep the original Amazon Apache-2.0 headers; keep them. Third-party license texts (`License.*.txt`, `Notice.txt`) are copied to the CLI output.
 
 ## Building and testing
@@ -37,4 +37,4 @@ CI (`.github/workflows/ci.yml`, ubuntu-latest, .NET 10.0.x) runs those two `dotn
 ## Landing and releases
 
 - Default branch `master`. Work on a branch, open a PR, merge after CI is green.
-- The README still points to the AWS Labs release for downloads. If this fork ever publishes its own release assets, sign them with a GitHub artifact attestation as the root `AGENTS.md` describes, and tag only when I say so.
+- The upstream AWS Labs repository is archived. The README tells users to build from source and links the original 2016 release only as history. If this fork ever publishes its own release assets, sign them with a GitHub artifact attestation as the root `AGENTS.md` describes, and tag only when I say so.

@@ -54,25 +54,25 @@ The AWS EC2 Deployment Assistant for Microsoft Developer Platforms is a utility 
 ## How It Works
 Using Visual Studio Post Build Events, MSBuild Events or a customized Team Foundation Server (TFS) Build Template, the AWS Deployment Assistant runs against a successful builds output.
  
-![Tool Execution Workflow](https://github.com/awslabs/aws-ms-deploy-assistant/blob/master/DemoSite/Images/process.png "Process Workflow")
+![Tool Execution Workflow](DemoSite/Images/process.png "Process Workflow")
  
 ## Tool Setup
 Today, the AWS EC2 Deployment Assistant requires manually installation for use as part of a DevOps process. You do not need to download or build the projects code if you only wish to use the tool. To setup/install the tool please follow the steps below:
  
-1. Download the [Latest Release](https://github.com/awslabs/aws-ms-deploy-assistant/releases/latest) distribution package.
+1. Build the tool from source (see "Development Environment Setup" below). This fork publishes no release yet; the original 2016 release is still on the [archived AWS Labs repository](https://github.com/awslabs/aws-ms-deploy-assistant/releases/latest).
 2. Create the following folder path "C:\Program Files (x86)\AWS Tools\EC2 Deployment Assistant".
 3. Unzip the distribution package directly to "C:\Program Files (x86)\AWS Tools\EC2 Deployment Assistant". Please make sure that distribution files are directly at the root of that path.
-4. Create the following folder paths "C:\temp\AWS Development Tools\EC2 Deployment Assistant\logs" and "C:\temp\AWS Development Tools\EC2 Deployment Assistant\temp".
+4. Optional: choose the log and temp folders. By default the tool creates them on first run: logs in "AWS Deployment Assistant\logs" under the user's local application data folder, and temp files in "AWS Deployment Assistant" under the system temp folder. To use other folders, set "LogFolderPath" and "TempFolderPath" in the AWSDeploymentAssistant.exe.config (or AWSDeploymentAssistant.dll.config) file; environment variables such as %TEMP% are expanded.
 5. Configure your project(s) to invoke the continuous delivery pipeline after a successful build. A successful builds output can be hooked in several ways and you should pick the option that best matches your DevOps needs.
     * Visual Studio Project Post-Build Event Setup  
       * This option triggers a pipeline on a successful build within Visual Studio. In this example, the build must be run with a build configuration called "Deploy". 
       * To configure this option, edit the project properties for the project you wish to deploy. On the Build Events table paste the below snippet into the Post Build field. Be sure to update the bucket, profile and zipname attributes for your use case.
       
       > "if $(ConfigurationName) == Deploy (  
-      >    "C:\Program Files (x86)\AWS SDK for .NET\bin\Developer Tools\AWSDeploymentAssistant.exe" build --source "$(ProjectDir)." --bucket "useast-my-bucket" --profile �default" --zipname "MyCodePackage.zip"
+      >    "C:\Program Files (x86)\AWS SDK for .NET\bin\Developer Tools\AWSDeploymentAssistant.exe" build --source "$(ProjectDir)." --bucket "useast-my-bucket" --profile "default" --zipname "MyCodePackage.zip"
       > )  
       
-      ![Post Build Event](https://github.com/awslabs/aws-ms-deploy-assistant/blob/master/DemoSite/Images/vspostbuild.png "Post Build Event")
+      ![Post Build Event](DemoSite/Images/vspostbuild.png "Post Build Event")
     * TFS Build Template Setup  
       * This option triggers a pipeline on a successful build within Team Foundation Server (TFS). Instructions Coming Soon!
     
@@ -82,8 +82,8 @@ Today, the AWS EC2 Deployment Assistant requires manually installation for use a
  
       > \<Exec Command="&quot;C:\Program Files (x86)\AWS Tools\EC2 Deployment Assistant\AWSDeploymentAssistant.exe&quot; build --source &quot;$(MSBuildProjectDirectory)&quot; --bucket &quot;useast-my-bucket&quot; --profile &quot;default&quot; --zipname &quot;MyCodePackage.zip&quot;" Condition="'$(Configuration)'=='Deploy'" /\>
  
-      ![MSBuild Event](https://github.com/awslabs/aws-ms-deploy-assistant/blob/master/DemoSite/Images/msbuild-target.png "MSBuild Event")
-6. Configure deployment content filter. When creating a deployment package, the tool filters the file contents that it packages using a configurable �include� and �exclude pattern�.
+      ![MSBuild Event](DemoSite/Images/msbuild-target.png "MSBuild Event")
+6. Configure deployment content filter. When creating a deployment package, the tool filters the file contents that it packages using a configurable "include" and "exclude pattern".
    * See "PublishFileTypesIncludePattern" for files/paths you wish to include in the AWSDeploymentAssistant.exe.config file.
    * See "PublishFileTypesExcludePattern" for files/paths you wish to exclude in the AWSDeploymentAssistant.exe.config file.  
  
@@ -93,7 +93,7 @@ To configure CodePipeline and CodeDeploy for this tool follow the following step
 1. Walk through the [Simple Pipeline Walkthrough (Amazon S3 Bucket) >>](https://docs.aws.amazon.com/codepipeline/latest/userguide/getting-started-w.html) documentation Steps one thru four.
  
 ## Build Output Preparation Plugins
-The AWS EC2 Deployment Assistant supports extensibility for the preparation of build output. At runtime, the tool loads plugins from the "C:\Program Files (x86)\AWS Tools\EC2 Deployment Assistant\plugins" directory. Plugins can do any number of things to prepare build output for deployment and run with a priority weighting. Plugins can accept input through options json files that include key value pair string values.  Each plugin includes a name attribute set at implementation. Plugins are simply classes within an assembly placed in the plugin folder that Implement the IDeploymentTask interface. Options files are read from the root path of the build content being processed and file names must follow the format �\<PluginName\>.options.json�. The sample CodeDeploy plugin generates a CodeDeploy AppSpec file.
+The AWS EC2 Deployment Assistant supports extensibility for the preparation of build output. At runtime, the tool loads plugins from the "plugins" folder next to the executable (with the install path above, "C:\Program Files (x86)\AWS Tools\EC2 Deployment Assistant\plugins"). Plugins can do any number of things to prepare build output for deployment and run with a priority weighting. Plugins can accept input through options json files that include key value pair string values.  Each plugin includes a name attribute set at implementation. Plugins are simply classes within an assembly placed in the plugin folder that Implement the IDeploymentTask interface. Options files are read from the root path of the build content being processed and file names must follow the format "\<PluginName\>.options.json". The sample CodeDeploy plugin generates a CodeDeploy AppSpec file.
  
 ### CodeDeploy Plugin
 The CodeDeploy Plugin will automatically generate an AWS CodeDeploy service deployment definition, an AppSpec.yml file as well as PowerShell scripts to execute a simple deployment to an IIS root site. Options may be specified in a plugin options file "AWSCodeDeployPlugin.options.json" to customize deployment behavior.  For more complex deployment requirements, we recommend that you include an AppSpec file and any required deployment scripts in your build output. If an AppSpec is already present, the AWS EC2 Deployment Assistant will skip auto generation. 
@@ -101,7 +101,7 @@ The CodeDeploy Plugin will automatically generate an AWS CodeDeploy service depl
 ## Development Environment Setup
 If you would like to develop additional functionality, such as a new plugin, you will need to follow the below steps to get up and running:
  
-1. Clone the "aws-ms-deploy-assistant" repository [Clone >>](https://github.com/awslabs/aws-ms-deploy-assistant.git).
+1. Clone the "aws-ms-deploy-assistant" repository [Clone >>](https://github.com/J8k3/aws-ms-deploy-assistant.git).
 2. Either manually configure "Tool Setup" as described above, note that you must manually add file system ACLs to allow the copy of build output to the tool runtime path, or run the "Initialize-Environment.ps1" script included in the repository (Local Admin Rights Required). Be sure to replace the account name "\<Domain\\Account\>" in the script with your account details before you run the script. 
 3. Build your environment. 
  
@@ -110,7 +110,7 @@ To debug the AWS EC2 Deployment Assistant or any of its plugins, set the "AWSDep
  
 > build --source "\<source path for deploy content\>"" --bucket "useast-my-bucket" --profile "default" --zipname "MyCodePackage.zip"  
  
-![Command Line Args](https://github.com/awslabs/aws-ms-deploy-assistant/blob/master/DemoSite/Images/command-line-args.png "Command Line Args")
+![Command Line Args](DemoSite/Images/command-line-args.png "Command Line Args")
  
 ### Demo Website
 The demo website is preconfigured using the "Project File MSBuild Event" method of invoking a deployment pipeline. Be sure to update the bucket, profile and zipname attributes for your use case.
@@ -119,4 +119,4 @@ The demo website is preconfigured using the "Project File MSBuild Event" method 
  
 Copyright 2016 - 2016 Amazon.com, Inc. or its affiliates. All Rights Reserved.
  
-Licensed under the Apache License Version 2.0 (the "License"). You may not use this file except in compliance with the License. A copy of the License is located at [https://github.com/awslabs/aws-ms-deploy-assistant/blob/master/LICENSE](https://github.com/awslabs/aws-ms-deploy-assistant/blob/master/LICENSE).
+Licensed under the Apache License Version 2.0 (the "License"). You may not use this file except in compliance with the License. A copy of the License is located in [LICENSE](LICENSE).

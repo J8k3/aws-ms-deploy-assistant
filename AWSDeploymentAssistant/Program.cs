@@ -35,15 +35,15 @@ namespace AWSDeploymentAssistant
         {
             Program._AssemblyCache = new List<Assembly>();
 
-            if (!Directory.Exists(Settings.Default.LogFolderPath)) {
-                Directory.CreateDirectory(Settings.Default.LogFolderPath);
+            if (!Directory.Exists(AppPaths.LogFolderPath)) {
+                Directory.CreateDirectory(AppPaths.LogFolderPath);
             }
 
-            if (!Directory.Exists(Settings.Default.TempFolderPath)) {
-                Directory.CreateDirectory(Settings.Default.TempFolderPath);
+            if (!Directory.Exists(AppPaths.TempFolderPath)) {
+                Directory.CreateDirectory(AppPaths.TempFolderPath);
             }
 
-            log4net.GlobalContext.Properties["LogPath"] = Settings.Default.LogFolderPath;
+            log4net.GlobalContext.Properties["LogPath"] = AppPaths.LogFolderPath;
             Program.Logger = LogManager.GetLogger(Settings.Default.DefaultLoggerName);
 
             {
@@ -70,12 +70,12 @@ namespace AWSDeploymentAssistant
             try {
                 AppDomain.CurrentDomain.AssemblyResolve += Program.CurrentDomain_AssemblyResolve;
 
-                if (Directory.Exists(Settings.Default.TempFolderPath) == false) {
-                    Directory.CreateDirectory(Settings.Default.TempFolderPath);
+                if (Directory.Exists(AppPaths.TempFolderPath) == false) {
+                    Directory.CreateDirectory(AppPaths.TempFolderPath);
                 }
 
-                if (Directory.Exists(Settings.Default.LogFolderPath) == false) {
-                    Directory.CreateDirectory(Settings.Default.LogFolderPath);
+                if (Directory.Exists(AppPaths.LogFolderPath) == false) {
+                    Directory.CreateDirectory(AppPaths.LogFolderPath);
                 }
 
                 using (CommandLine.Parser parser = new Parser(settings => Program.ConfigureSettings(settings))) {
