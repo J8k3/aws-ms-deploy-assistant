@@ -33,11 +33,6 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 		Readme.md = Readme.md
 	EndProjectSection
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Properties", "Properties", "{2F69F15F-D898-42A9-993C-D736E18AD89D}"
-	ProjectSection(SolutionItems) = preProject
-		Solution Items\Properties\GlobalAssemblyInfo.cs = Solution Items\Properties\GlobalAssemblyInfo.cs
-	EndProjectSection
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CodeDeployPlugin.Tests", "CodeDeployPlugin.Tests\CodeDeployPlugin.Tests.csproj", "{E031A3F0-75AF-42A4-8E22-3C41377099A5}"
 EndProject
 Global
@@ -147,7 +142,6 @@ Global
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
-		{2F69F15F-D898-42A9-993C-D736E18AD89D} = {6DC82513-0AFB-4530-9752-F80BB78555ED}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {5358FCCD-68E4-40F4-8ED2-4F9D2DBD7D5D}
