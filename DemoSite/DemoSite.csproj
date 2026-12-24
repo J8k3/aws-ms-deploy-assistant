@@ -28,6 +28,24 @@
     <PackageReference Include="Microsoft.Web.Infrastructure" Version="2.0.0" />
   </ItemGroup>
 
+  <!-- Framework assemblies the old project referenced (Microsoft.CSharp is needed for dynamic ViewBag). -->
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Net.Http.WebRequest" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Web.Services" />
+  </ItemGroup>
+
   <!-- Bootstrap 5.3.8, jQuery 3.7.1 and Popper 1.16.1 are checked in under Content/ and Scripts/
        (they came from content-only NuGet packages, which PackageReference does not copy). -->
 
