@@ -21,11 +21,24 @@ jobs:
         with:
           dotnet-version: 10.0.x
 
-      # Test projects only: they build the two libraries they reference. The
-      # solution also holds DemoSite, a legacy ASP.NET Web Application that
-      # needs Visual Studio's WebApplication targets (Windows only).
+      # Test projects only: they build the two libraries they reference.
+      # DemoSite needs Visual Studio's WebApplication targets, so it builds in
+      # the Windows job below.
       - name: Test AWSDeploymentAssistant
         run: dotnet test AWSDeploymentAssistant.Tests/AWSDeploymentAssistant.Tests.csproj -c Release
 
       - name: Test CodeDeployPlugin
         run: dotnet test CodeDeployPlugin.Tests/CodeDeployPlugin.Tests.csproj -c Release
+
+  demosite:
+    # DemoSite is an ASP.NET MVC 5 site on .NET Framework 4.8 (SDK-style via
+    # MSBuild.SDK.SystemWeb). It imports Visual Studio's WebApplication targets,
+    # which only a Windows runner with Visual Studio has.
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: microsoft/setup-msbuild@v3
+
+      - name: Build DemoSite
+        run: msbuild DemoSite/DemoSite.csproj -restore -p:Configuration=Release -m

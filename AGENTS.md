@@ -13,7 +13,7 @@ My fork of the AWS Labs AWS Deployment Assistant (originally Apache-2.0, 2016), 
 | `AWSDeploymentAssistant` | The CLI (`build` and `profile` verbs, CommandLineParser, log4net, AWS SDK v4 S3) | `netstandard2.0;net10.0`, `OutputType` Exe |
 | `CodeDeployPlugin` | Plugin that writes the CodeDeploy AppSpec and embeds the default `.ps1` lifecycle scripts | `netstandard2.0;net10.0` |
 | `AWSDeploymentAssistant.Tests`, `CodeDeployPlugin.Tests` | NUnit tests | `net10.0` |
-| `DemoSite` | Legacy ASP.NET MVC 5 Web Application used as a demo target | Old-style project; needs Visual Studio's WebApplication targets (Windows). Not built by CI (workspace item 24c) |
+| `DemoSite` | ASP.NET MVC 5 site on .NET Framework 4.8, used as a demo deployment target | SDK-style via `MSBuild.SDK.SystemWeb`, `PackageReference`. Still imports Visual Studio's WebApplication targets, so it builds only on Windows with Visual Studio or Build Tools (`msbuild DemoSite/DemoSite.csproj -restore`); CI's `demosite` job does that on windows-latest |
 | `Solution Items` | License header template, `Initialize-Environment.ps1`, README images | Not built |
 
 - `Directory.Build.props` sets the version for every project. `AssemblyVersion` is the wildcard `1.0.0.*` (projects set `Deterministic` false for it) and `FileVersion` is pinned to `1.0.0.0`, since a wildcard file version is invalid (CS7035).
